@@ -89,6 +89,7 @@ const _enableAnimations = 'ls_enable_animations';
 const _deviceType = 'ls_device_type';
 const _deviceModel = 'ls_device_model';
 const _shareViaLinkAutoAccept = 'ls_share_via_link_auto_accept';
+const _saveLocationBasedOnFileType = 'ls_save_location_based_on_file_type';
 const _advancedSettingsKey = 'ls_advanced_settings';
 
 final persistenceProvider = Provider<PersistenceService>((ref) {
@@ -425,6 +426,14 @@ class PersistenceService {
 
   Future<void> setQuickSaveFromFavorites(bool quickSaveFromFavorites) async {
     await _prefs.setBool(_quickSaveFromFavorites, quickSaveFromFavorites);
+  }
+
+  Future<void> setSaveLocationBasedOnFileType(bool saveLocationBasedOnFileType) async {
+    await _prefs.setBool(_saveLocationBasedOnFileType, saveLocationBasedOnFileType);
+  }
+
+  bool isSaveLocationBasedOnFileType() {
+    return _prefs.getBool(_saveLocationBasedOnFileType) ?? false;
   }
 
   String? getReceivePin() {

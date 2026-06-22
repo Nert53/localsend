@@ -70,6 +70,7 @@ class SettingsService extends PureNotifier<SettingsState> {
     shareViaLinkAutoAccept: _persistence.getShareViaLinkAutoAccept(),
     discoveryTimeout: _persistence.getDiscoveryTimeout(),
     advancedSettings: _persistence.getAdvancedSettingsEnabled(),
+    saveLocationBasedOnFileType: _persistence.isSaveLocationBasedOnFileType(),
   );
 
   Future<void> setAlias(String alias) async {
@@ -245,6 +246,14 @@ class SettingsService extends PureNotifier<SettingsState> {
 
     state = state.copyWith(
       shareViaLinkAutoAccept: shareViaLinkAutoAccept,
+    );
+  }
+
+  Future<void> setSaveLocationBasedOnFileType(bool saveLocationBasedOnFileType) async {
+    await _persistence.setSaveLocationBasedOnFileType(saveLocationBasedOnFileType);
+
+    state = state.copyWith(
+      saveLocationBasedOnFileType: saveLocationBasedOnFileType,
     );
   }
 }
