@@ -240,6 +240,8 @@ class _TranslationsSettingsTabEnIn extends TranslationsSettingsTabEn {
   @override
   late final _TranslationsSettingsTabReceiveEnIn receive = _TranslationsSettingsTabReceiveEnIn._(_root);
   @override
+  late final _TranslationsSettingsTabSaveEnIn save = _TranslationsSettingsTabSaveEnIn._(_root);
+  @override
   late final _TranslationsSettingsTabSendEnIn send = _TranslationsSettingsTabSendEnIn._(_root);
   @override
   late final _TranslationsSettingsTabNetworkEnIn network = _TranslationsSettingsTabNetworkEnIn._(_root);
@@ -327,11 +329,8 @@ class _TranslationsReceivePageEnIn extends TranslationsReceivePageEn {
 
   // Translations
   @override
-  String subTitle({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-    n,
-    one: 'wants to send you a file',
-    other: 'wants to send you ${n} files',
-  );
+  String subTitle({required num n}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'wants to send you a file', other: 'wants to send you ${n} files');
   @override
   String get subTitleMessage => 'sent you a message:';
   @override
@@ -913,6 +912,29 @@ class _TranslationsSettingsTabReceiveEnIn extends TranslationsSettingsTabReceive
   String get saveToGallery => 'Save media to gallery';
   @override
   String get saveToHistory => 'Save to history';
+}
+
+// Path: settingsTab.save
+class _TranslationsSettingsTabSaveEnIn extends TranslationsSettingsTabSaveEn {
+  _TranslationsSettingsTabSaveEnIn._(TranslationsEnIn root) : this._root = root, super.internal(root);
+
+  final TranslationsEnIn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Save';
+  @override
+  String get saveLocation => 'Different save locations based on file type';
+  @override
+  String get defaultLocation => 'Default';
+  @override
+  String get documentsLocation => 'Documents';
+  @override
+  String get imagesLocation => 'Images and Videos';
+  @override
+  String get videosLocation => 'Videos';
+  @override
+  String get musicLocation => 'Music';
 }
 
 // Path: settingsTab.send

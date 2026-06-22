@@ -269,6 +269,7 @@ class TranslationsSettingsTabEn {
 
   late final TranslationsSettingsTabGeneralEn general = TranslationsSettingsTabGeneralEn.internal(_root);
   late final TranslationsSettingsTabReceiveEn receive = TranslationsSettingsTabReceiveEn.internal(_root);
+  late final TranslationsSettingsTabSaveEn save = TranslationsSettingsTabSaveEn.internal(_root);
   late final TranslationsSettingsTabSendEn send = TranslationsSettingsTabSendEn.internal(_root);
   late final TranslationsSettingsTabNetworkEn network = TranslationsSettingsTabNetworkEn.internal(_root);
   late final TranslationsSettingsTabOtherEn other = TranslationsSettingsTabOtherEn.internal(_root);
@@ -392,11 +393,8 @@ class TranslationsReceivePageEn {
   // Translations
 
   /// en: '(one) {wants to send you a file} (other) {wants to send you {n} files}'
-  String subTitle({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
-    n,
-    one: 'wants to send you a file',
-    other: 'wants to send you ${n} files',
-  );
+  String subTitle({required num n}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'wants to send you a file', other: 'wants to send you ${n} files');
 
   /// en: 'sent you a message:'
   String get subTitleMessage => 'sent you a message:';
@@ -1049,6 +1047,36 @@ class TranslationsSettingsTabReceiveEn {
 
   /// en: 'Save to history'
   String get saveToHistory => 'Save to history';
+}
+
+// Path: settingsTab.save
+class TranslationsSettingsTabSaveEn {
+  TranslationsSettingsTabSaveEn.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// en: 'Save'
+  String get title => 'Save';
+
+  /// en: 'Different save locations based on file type'
+  String get saveLocation => 'Different save locations based on file type';
+
+  /// en: 'Default'
+  String get defaultLocation => 'Default';
+
+  /// en: 'Documents'
+  String get documentsLocation => 'Documents';
+
+  /// en: 'Images and Videos'
+  String get imagesLocation => 'Images and Videos';
+
+  /// en: 'Videos'
+  String get videosLocation => 'Videos';
+
+  /// en: 'Music'
+  String get musicLocation => 'Music';
 }
 
 // Path: settingsTab.send

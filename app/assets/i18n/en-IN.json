@@ -122,6 +122,15 @@
       "saveToGallery": "Save media to gallery",
       "saveToHistory": "Save to history"
     },
+    "save": {
+      "title": "Save",
+      "saveLocation": "Different save locations based on file type",
+      "defaultLocation": "Default",
+      "documentsLocation": "Documents",
+      "imagesLocation": "Images and Videos",
+      "videosLocation": "Videos",
+      "musicLocation": "Music"
+    },
     "send": {
       "title": "Send",
       "shareViaLinkAutoAccept": "Share via link: Auto accept"
