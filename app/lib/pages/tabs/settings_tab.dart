@@ -296,37 +296,102 @@ class SettingsTab extends StatelessWidget {
                           ),
                         ),
                       ),
-                      _SettingsEntry(
-                        label: t.settingsTab.save.documentsLocation,
-                        child: TextButton(
-                          style: TextButton.styleFrom(
-                            backgroundColor: Theme.of(context).inputDecorationTheme.fillColor,
-                            shape: RoundedRectangleBorder(borderRadius: Theme.of(context).inputDecorationTheme.borderRadius),
-                            foregroundColor: Theme.of(context).colorScheme.onSurface,
-                          ),
-                          onPressed: () async {
-                            if (vm.settings.destination != null) {
-                              await ref.notifier(settingsProvider).setDestination(null);
-                              if (defaultTargetPlatform == TargetPlatform.macOS) {
-                                await removeExistingDestinationAccess();
+                      if (vm.settings.saveLocationBasedOnFileType)
+                        _SettingsEntry(
+                          label: t.settingsTab.save.documentsLocation,
+                          child: TextButton(
+                            style: TextButton.styleFrom(
+                              backgroundColor: Theme.of(context).inputDecorationTheme.fillColor,
+                              shape: RoundedRectangleBorder(borderRadius: Theme.of(context).inputDecorationTheme.borderRadius),
+                              foregroundColor: Theme.of(context).colorScheme.onSurface,
+                            ),
+                            onPressed: () async {
+                              if (vm.settings.documentsDestination != null) {
+                                await ref.notifier(settingsProvider).setDocumentsDestination(null);
+                                if (defaultTargetPlatform == TargetPlatform.macOS) {
+                                  await removeExistingDestinationAccess();
+                                }
+                                return;
                               }
-                              return;
-                            }
 
-                            final directory = await pickDirectoryPath();
-                            if (directory != null) {
-                              if (defaultTargetPlatform == TargetPlatform.macOS) {
-                                await persistDestinationFolderAccess(directory);
+                              final directory = await pickDirectoryPath();
+                              if (directory != null) {
+                                if (defaultTargetPlatform == TargetPlatform.macOS) {
+                                  await persistDestinationFolderAccess(directory);
+                                }
+                                await ref.notifier(settingsProvider).setDocumentsDestination(directory);
                               }
-                              await ref.notifier(settingsProvider).setDestination(directory);
-                            }
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 5),
-                            child: Text(vm.settings.destination ?? t.settingsTab.receive.downloads, style: Theme.of(context).textTheme.titleMedium),
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 5),
+                              child: Text(vm.settings.documentsDestination ?? t.settingsTab.receive.downloads, style: Theme.of(context).textTheme.titleMedium),
+                            ),
                           ),
                         ),
-                      ),
+                      if (vm.settings.saveLocationBasedOnFileType)
+                        _SettingsEntry(
+                          label: t.settingsTab.save.mediaLocation,
+                          child: TextButton(
+                            style: TextButton.styleFrom(
+                              backgroundColor: Theme.of(context).inputDecorationTheme.fillColor,
+                              shape: RoundedRectangleBorder(borderRadius: Theme.of(context).inputDecorationTheme.borderRadius),
+                              foregroundColor: Theme.of(context).colorScheme.onSurface,
+                            ),
+                            onPressed: () async {
+                              if (vm.settings.mediaDestination != null) {
+                                await ref.notifier(settingsProvider).setMediaDestination(null);
+                                if (defaultTargetPlatform == TargetPlatform.macOS) {
+                                  await removeExistingDestinationAccess();
+                                }
+                                return;
+                              }
+
+                              final directory = await pickDirectoryPath();
+                              if (directory != null) {
+                                if (defaultTargetPlatform == TargetPlatform.macOS) {
+                                  await persistDestinationFolderAccess(directory);
+                                }
+                                await ref.notifier(settingsProvider).setMediaDestination(directory);
+                              }
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 5),
+                              child: Text(vm.settings.mediaDestination ?? t.settingsTab.receive.downloads, style: Theme.of(context).textTheme.titleMedium),
+                            ),
+                          ),
+                        ),
+                      if (vm.settings.saveLocationBasedOnFileType)
+                        _SettingsEntry(
+                          label: t.settingsTab.save.musicLocation,
+                          child: TextButton(
+                            style: TextButton.styleFrom(
+                              backgroundColor: Theme.of(context).inputDecorationTheme.fillColor,
+                              shape: RoundedRectangleBorder(borderRadius: Theme.of(context).inputDecorationTheme.borderRadius),
+                              foregroundColor: Theme.of(context).colorScheme.onSurface,
+                            ),
+                            onPressed: () async {
+                              if (vm.settings.musicDestination != null) {
+                                await ref.notifier(settingsProvider).setMusicDestination(null);
+                                if (defaultTargetPlatform == TargetPlatform.macOS) {
+                                  await removeExistingDestinationAccess();
+                                }
+                                return;
+                              }
+
+                              final directory = await pickDirectoryPath();
+                              if (directory != null) {
+                                if (defaultTargetPlatform == TargetPlatform.macOS) {
+                                  await persistDestinationFolderAccess(directory);
+                                }
+                                await ref.notifier(settingsProvider).setMusicDestination(directory);
+                              }
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 5),
+                              child: Text(vm.settings.musicDestination ?? t.settingsTab.receive.downloads, style: Theme.of(context).textTheme.titleMedium),
+                            ),
+                          ),
+                        ),
                     ],
                   ),
                   if (vm.advanced)
