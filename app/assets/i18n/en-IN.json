@@ -127,8 +127,7 @@
       "saveLocation": "Different save locations based on file type",
       "defaultLocation": "Default",
       "documentsLocation": "Documents",
-      "imagesLocation": "Images and Videos",
-      "videosLocation": "Videos",
+      "mediaLocation": "Images and Videos",
       "musicLocation": "Music"
     },
     "send": {

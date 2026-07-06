@@ -930,9 +930,7 @@ class _TranslationsSettingsTabSaveEnIn extends TranslationsSettingsTabSaveEn {
   @override
   String get documentsLocation => 'Documents';
   @override
-  String get imagesLocation => 'Images and Videos';
-  @override
-  String get videosLocation => 'Videos';
+  String get mediaLocation => 'Images and Videos';
   @override
   String get musicLocation => 'Music';
 }

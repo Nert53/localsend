@@ -1070,10 +1070,7 @@ class TranslationsSettingsTabSaveEn {
   String get documentsLocation => 'Documents';
 
   /// en: 'Images and Videos'
-  String get imagesLocation => 'Images and Videos';
-
-  /// en: 'Videos'
-  String get videosLocation => 'Videos';
+  String get mediaLocation => 'Images and Videos';
 
   /// en: 'Music'
   String get musicLocation => 'Music';
