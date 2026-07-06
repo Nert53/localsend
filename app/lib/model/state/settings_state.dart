@@ -36,6 +36,9 @@ class SettingsState with SettingsStateMappable {
   final int discoveryTimeout;
   final bool advancedSettings;
   final bool saveLocationBasedOnFileType; // whether to allow different save location based on file type
+  final String? documentsDestination;
+  final String? mediaDestination;
+  final String? musicDestination;
 
   const SettingsState({
     required this.showToken,
@@ -65,5 +68,8 @@ class SettingsState with SettingsStateMappable {
     required this.discoveryTimeout,
     required this.advancedSettings,
     required this.saveLocationBasedOnFileType,
+    required this.documentsDestination,
+    required this.mediaDestination,
+    required this.musicDestination,
   });
 }

@@ -64,6 +64,11 @@ const _windowWidth = 'ls_window_width';
 const _windowHeight = 'ls_window_height';
 const _saveWindowPlacement = 'ls_save_window_placement';
 
+// Multiple save destinations based on file type
+const _documentsDestination = 'ls_documents_destination';
+const _mediaDestination = 'ls_media_destination';
+const _musicDestination = 'ls_music_destination';
+
 // Settings
 const _showToken = 'ls_show_token';
 const _aliasKey = 'ls_alias';
@@ -385,6 +390,42 @@ class PersistenceService {
       await _prefs.remove(_destinationKey);
     } else {
       await _prefs.setString(_destinationKey, destination);
+    }
+  }
+
+  String? getDocumentsDestination() {
+    return _prefs.getString(_documentsDestination);
+  }
+
+  Future<void> setDocumentsDestination(String? destination) async {
+    if (destination == null) {
+      await _prefs.remove(_documentsDestination);
+    } else {
+      await _prefs.setString(_documentsDestination, destination);
+    }
+  }
+
+  String? getMediaDestination() {
+    return _prefs.getString(_mediaDestination);
+  }
+
+  Future<void> setMediaDestination(String? destination) async {
+    if (destination == null) {
+      await _prefs.remove(_mediaDestination);
+    } else {
+      await _prefs.setString(_mediaDestination, destination);
+    }
+  }
+
+  String? getMusicDestination() {
+    return _prefs.getString(_musicDestination);
+  }
+
+  Future<void> setMusicDestination(String? destination) async {
+    if (destination == null) {
+      await _prefs.remove(_musicDestination);
+    } else {
+      await _prefs.setString(_musicDestination, destination);
     }
   }
 
