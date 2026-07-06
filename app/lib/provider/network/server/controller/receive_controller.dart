@@ -221,8 +221,7 @@ class ReceiveController {
     }
 
     final settings = server.ref.read(settingsProvider);
-    var fileType = request.headers.contentType?.mimeType;
-    final destinationDir = settings.destination ?? await getDefaultDestinationDirectory(fileMimeTypel: fileType);
+    final destinationDir = settings.destination ?? await getDefaultDestinationDirectory();
     final cacheDir = await getCacheDirectory();
     final sessionId = _uuid.v4();
 
@@ -498,6 +497,21 @@ class ReceiveController {
     );
     final fileType = receivingFile.file.fileType;
     final shouldSaveToGallery = receiveState.saveToGallery && (fileType == FileType.image || fileType == FileType.video);
+    final tmp = receivingFile.desiredName;
+    final tmp1 = receivingFile.file.fileName;
+    print('desiredName: $tmp, fileName: $tmp1');
+
+    if (server.ref.read(settingsProvider).saveLocationBasedOnFileType) {
+      var tt = server.ref.read(settingsProvider);
+      final destinationDir = await getDestionationDirectoryByFileType(fileType, tt);
+      server.setState(
+        (oldState) => oldState?.copyWith(
+          session: oldState.session?.copyWith(
+            destinationDirectory: destinationDir,
+          ),
+        ),
+      );
+    }
 
     String? filePath;
     bool savedToGallery = false;
