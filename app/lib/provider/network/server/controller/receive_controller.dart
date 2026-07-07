@@ -497,13 +497,9 @@ class ReceiveController {
     );
     final fileType = receivingFile.file.fileType;
     final shouldSaveToGallery = receiveState.saveToGallery && (fileType == FileType.image || fileType == FileType.video);
-    final tmp = receivingFile.desiredName;
-    final tmp1 = receivingFile.file.fileName;
-    print('desiredName: $tmp, fileName: $tmp1');
 
     if (server.ref.read(settingsProvider).saveLocationBasedOnFileType) {
-      var tt = server.ref.read(settingsProvider);
-      final destinationDir = await getDestionationDirectoryByFileType(fileType, tt);
+      final destinationDir = await getDestionationDirectoryByFileType(receivingFile.file.fileName, server.ref.read(settingsProvider));
       server.setState(
         (oldState) => oldState?.copyWith(
           session: oldState.session?.copyWith(
