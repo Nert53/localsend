@@ -198,46 +198,6 @@ class SettingsTab extends StatelessWidget {
                           }
                         },
                       ),
-                      if (checkPlatformWithFileSystem())
-                        _SettingsEntry(
-                          label: t.settingsTab.receive.destination,
-                          child: TextButton(
-                            style: TextButton.styleFrom(
-                              backgroundColor: Theme.of(context).inputDecorationTheme.fillColor,
-                              shape: RoundedRectangleBorder(borderRadius: Theme.of(context).inputDecorationTheme.borderRadius),
-                              foregroundColor: Theme.of(context).colorScheme.onSurface,
-                            ),
-                            onPressed: () async {
-                              if (vm.settings.destination != null) {
-                                await ref.notifier(settingsProvider).setDestination(null);
-                                if (defaultTargetPlatform == TargetPlatform.macOS) {
-                                  await removeExistingDestinationAccess();
-                                }
-                                return;
-                              }
-
-                              final directory = await pickDirectoryPath();
-                              if (directory != null) {
-                                if (defaultTargetPlatform == TargetPlatform.macOS) {
-                                  await persistDestinationFolderAccess(directory);
-                                }
-                                await ref.notifier(settingsProvider).setDestination(directory);
-                              }
-                            },
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 5),
-                              child: Text(vm.settings.destination ?? t.settingsTab.receive.downloads, style: Theme.of(context).textTheme.titleMedium),
-                            ),
-                          ),
-                        ),
-                      if (checkPlatformWithGallery())
-                        _BooleanEntry(
-                          label: t.settingsTab.receive.saveToGallery,
-                          value: vm.settings.saveToGallery,
-                          onChanged: (b) async {
-                            await ref.notifier(settingsProvider).setSaveToGallery(b);
-                          },
-                        ),
                       _BooleanEntry(
                         label: t.settingsTab.receive.autoFinish,
                         value: vm.settings.autoFinish,
@@ -258,6 +218,15 @@ class SettingsTab extends StatelessWidget {
                     title: t.settingsTab.save.title,
                     icon: Icons.save,
                     children: [
+                      if (checkPlatformWithGallery())
+                        _BooleanEntry(
+                          label: t.settingsTab.receive.saveToGallery,
+                          value: vm.settings.saveToGallery,
+                          onChanged: (b) async {
+                            await ref.notifier(settingsProvider).setSaveToGallery(b);
+                          },
+                        ),
+                      if (checkPlatformWithFileSystem()) 
                       _BooleanEntry(
                         label: t.settingsTab.save.saveLocation,
                         value: vm.settings.saveLocationBasedOnFileType,
@@ -324,7 +293,10 @@ class SettingsTab extends StatelessWidget {
                             },
                             child: Padding(
                               padding: const EdgeInsets.symmetric(vertical: 5),
-                              child: Text(vm.settings.documentsDestination ?? t.settingsTab.receive.downloads, style: Theme.of(context).textTheme.titleMedium),
+                              child: Text(
+                                vm.settings.documentsDestination ?? t.settingsTab.receive.downloads,
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
                             ),
                           ),
                         ),
@@ -356,7 +328,10 @@ class SettingsTab extends StatelessWidget {
                             },
                             child: Padding(
                               padding: const EdgeInsets.symmetric(vertical: 5),
-                              child: Text(vm.settings.mediaDestination ?? t.settingsTab.receive.downloads, style: Theme.of(context).textTheme.titleMedium),
+                              child: Text(
+                                vm.settings.mediaDestination ?? t.settingsTab.receive.downloads,
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
                             ),
                           ),
                         ),
@@ -388,7 +363,10 @@ class SettingsTab extends StatelessWidget {
                             },
                             child: Padding(
                               padding: const EdgeInsets.symmetric(vertical: 5),
-                              child: Text(vm.settings.musicDestination ?? t.settingsTab.receive.downloads, style: Theme.of(context).textTheme.titleMedium),
+                              child: Text(
+                                vm.settings.musicDestination ?? t.settingsTab.receive.downloads,
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
                             ),
                           ),
                         ),
