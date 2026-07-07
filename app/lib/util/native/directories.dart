@@ -1,8 +1,8 @@
 import 'dart:io' show Directory, Platform;
 
-import 'package:common/model/file_type.dart';
 import 'package:flutter/foundation.dart';
 import 'package:localsend_app/model/state/settings_state.dart';
+import 'package:mime/mime.dart';
 import 'package:path_provider/path_provider.dart' as path;
 
 Future<String> getDefaultDestinationDirectory() async {
@@ -38,16 +38,27 @@ Future<String> getCacheDirectory() async {
   return (await path.getTemporaryDirectory()).path;
 }
 
-Future<String> getDestionationDirectoryByFileType(FileType fileMimeType, SettingsState settings) async {
+Future<String> getDestionationDirectoryByFileType(String fileName, SettingsState settings) async {
   final defaultDestination = await getDefaultDestinationDirectory();
-  switch (fileMimeType) {
-    case FileType.image:
-      return settings.mediaDestination ?? defaultDestination;
-    case FileType.video:
-      return settings.mediaDestination ?? defaultDestination;
-    case FileType.pdf:
+  final String? rawMime = lookupMimeType(fileName);
+  print('fileName: $fileName, rawMime: $rawMime');
+  if (rawMime == null) {
+    return settings.destination ?? defaultDestination;
+  }
+
+  // some mime types are "application" but users see it as documents
+  // "application/vnd.openxmlformats-officedocument.wordprocessingml.document" is docx
+  if (rawMime.contains('document') || rawMime.contains('pdf')) {
+    return settings.documentsDestination ?? defaultDestination;
+  }
+
+  // other types has "correct" type in first part
+  switch (rawMime.split('/').first) {
+    case 'text':
       return settings.documentsDestination ?? defaultDestination;
-    case FileType.other:
+    case 'image' || 'video':
+      return settings.mediaDestination ?? defaultDestination;
+    case 'audio':
       return settings.destination ?? defaultDestination;
     default:
       return settings.destination ?? defaultDestination;
